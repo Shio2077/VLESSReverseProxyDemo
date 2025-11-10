@@ -1,28 +1,107 @@
 {
-  "log": { "loglevel": "warning", "error": "/var/log/xray/error.log", "access": "/var/log/xray/access.log" },
-  "api": { "tag": "api", "services": ["HandlerService","LoggerService","StatsService"] },
+  "log": {
+    "loglevel": "warning",
+    "error": "/var/log/xray/error.log",
+    "access": "/var/log/xray/access.log"
+  },
+  "api": {
+    "tag": "api",
+    "services": [
+      "HandlerService",
+      "LoggerService",
+      "StatsService"
+    ]
+  },
   "stats": {},
-  "policy": { "levels": {"0":{"statsUserUplink":true,"statsUserDownlink":true}},
-              "system":{"statsInboundUplink":true,"statsInboundDownlink":true,"statsOutboundUplink":true,"statsOutboundDownlink":true} },
+  "policy": {
+    "levels": {
+      "0": {
+        "statsUserUplink": true,
+        "statsUserDownlink": true
+      }
+    },
+    "system": {
+      "statsInboundUplink": true,
+      "statsInboundDownlink": true,
+      "statsOutboundUplink": true,
+      "statsOutboundDownlink": true
+    }
+  },
   "routing": {
     "rules": [
-      { "ruleTag":"api", "inboundTag":["api"], "outboundTag":"api" },
-      { "ruleTag":"bt", "protocol":["bittorrent"], "outboundTag":"block" },
-      { "inboundTag":["t-inbound-1"], "outboundTag":"r-outbound-1" }, { "inboundTag":["t-inbound-2"], "outboundTag":"r-outbound-2" },
-      { "ruleTag":"private-ip", "ip":["geoip:private"], "outboundTag":"block" },
-      { "ruleTag":"cn-ip", "ip":["geoip:cn"], "outboundTag":"block" },
-      { "ruleTag":"ad-domain", "domain":["geosite:category-ads-all"], "outboundTag":"block" }
+      {
+        "ruleTag": "api",
+        "inboundTag": [
+          "api"
+        ],
+        "outboundTag": "api"
+      },
+      {
+        "ruleTag": "bt",
+        "protocol": [
+          "bittorrent"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "inboundTag": [
+          "t-inbound-1"
+        ],
+        "outboundTag": "r-outbound-1"
+      },
+      {
+        "inboundTag": [
+          "t-inbound-2"
+        ],
+        "outboundTag": "r-outbound-2"
+      },
+      {
+        "ruleTag": "private-ip",
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "ruleTag": "cn-ip",
+        "ip": [
+          "geoip:cn"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "ruleTag": "ad-domain",
+        "domain": [
+          "geosite:category-ads-all"
+        ],
+        "outboundTag": "block"
+      }
     ]
   },
   "inbounds": [
-    { "tag":"api","listen":"127.0.0.1","port":32768,"protocol":"dokodemo-door","settings":{"address":"127.0.0.1"} },
+    {
+      "tag": "api",
+      "listen": "127.0.0.1",
+      "port": 32768,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1"
+      }
+    },
     {
       "tag": "VLESS-Vision-REALITY",
       "listen": "0.0.0.0",
-      "port": <Your inbound port>,
+      "port": "<Your inbound port>",
       "protocol": "vless",
       "settings": {
-        "clients": [{ "email":"vless@xtls.reality", "id":<Your UUID>, "flow":"xtls-rprx-vision", "level":0 }],
+        "clients": [
+          {
+            "email": "vless@xtls.reality",
+            "id":"<Your UUID>",
+            "flow": "xtls-rprx-vision",
+            "level": 0
+          }
+        ],
         "decryption": "none"
       },
       "streamSettings": {
@@ -31,20 +110,48 @@
         "realitySettings": {
           "show": false,
           "dest": "cloudflare.com:443",
-          "serverNames": ["cloudflare.com"],
-          "privateKey": <Your Private Key>,
-          "shortIds": ["<Your short id>"]
+          "serverNames": [
+            "cloudflare.com"
+          ],
+          "privateKey": "<Your Private Key>",
+          "shortIds": [
+            "<Your short id>"
+          ]
         }
       },
-      "sniffing": { "enabled": true, "destOverride": ["http","tls","quic"] }
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ]
+      }
     },
     {
       "tag": "external-vless",
       "listen": "0.0.0.0",
-      "port": <Port number for listening clients in inner network launching a connection; Do not set it equal to inbound port at line 22>,
+      "port": "<Port number for listening clients in inner network launching a connection; Do not set it equal to inbound port at line 94>",
       "protocol": "vless",
       "settings": {
-        "clients": [ { "email":"bridge-rev-1", "id":"<Your another UUID", "flow":"xtls-rprx-vision", "reverse":{"tag":"r-outbound-1"} }, { "email":"bridge-rev-2", "id":"<Your another UUID", "flow":"xtls-rprx-vision", "reverse":{"tag":"r-outbound-2"} } ],
+        "clients": [
+          {
+            "email": "bridge-rev-1",
+            "id":"<Your another UUID",
+            "flow": "xtls-rprx-vision",
+            "reverse": {
+              "tag": "r-outbound-1"
+            }
+          },
+          {
+            "email": "bridge-rev-2",
+            "id":"<Your another UUID",
+            "flow": "xtls-rprx-vision",
+            "reverse": {
+              "tag": "r-outbound-2"
+            }
+          }
+        ],
         "decryption": "none"
       },
       "streamSettings": {
@@ -53,16 +160,37 @@
         "realitySettings": {
           "show": false,
           "dest": "cloudflare.com:443",
-          "serverNames": ["cloudflare.com"],
+          "serverNames": [
+            "cloudflare.com"
+          ],
           "privateKey": "<Your another private key",
-          "shortIds": ["<Your another short id"]
+          "shortIds": [
+            "<Your another short id"
+          ]
         }
       }
     },
-    { "listen":"0.0.0.0", "port":<Port that will be penertrated>, "protocol":"tunnel", "tag":"t-inbound-1" }, { "listen":"0.0.0.0", "port":<Port that will be penertrated>, "protocol":"tunnel", "tag":"t-inbound-2" }
+    {
+      "listen": "0.0.0.0",
+      "port": "<Port that will be penertrated>",
+      "protocol": "tunnel",
+      "tag": "t-inbound-1"
+    },
+    {
+      "listen": "0.0.0.0",
+      "port": "<Port that will be penertrated>",
+      "protocol": "tunnel",
+      "tag": "t-inbound-2"
+    }
   ],
   "outbounds": [
-    { "tag": "direct", "protocol": "freedom" },
-    { "tag": "block", "protocol": "blackhole" }
+    {
+      "tag": "direct",
+      "protocol": "freedom"
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole"
+    }
   ]
 }

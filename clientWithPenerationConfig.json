@@ -1,22 +1,159 @@
 {
-  "log": { "loglevel": "info", "error": "/var/log/xray/error.log", "access": "/var/log/xray/access.log" },
-  "inbounds": [ { "tag":"socks-in","listen":"0.0.0.0","port":10808,"protocol":"socks","settings":{"udp":true} },
-                { "tag":"http-in", "listen":"0.0.0.0","port":10809,"protocol":"http" } ],
-  "outbounds": [ { "protocol":"direct","tag":"default" }, { "tag": "proxy", "protocol": "vless",
-  "settings": {
-    "vnext": [ { "address": "Your server IP addr", "port": "Your server inbound port",
-      "users": [ { "id": "YourUUID", "encryption": "none", "flow": "xtls-rprx-vision" } ] } ]
+  "log": {
+    "loglevel": "info",
+    "error": "/var/log/xray/error.log",
+    "access": "/var/log/xray/access.log"
   },
-  "streamSettings": { "network": "tcp", "security": "reality",
-    "realitySettings": { "serverName": "cloudflare.com", "publicKey": "Your public key", "shortId": "Your short ID", "fingerprint": "chrome", "spiderX": "/" } },
-  "mux": { "enabled": false } }, { "protocol":"freedom","tag":"local-web-0","settings":{"redirect":"127.0.0.1:LocalPort"} }, { "tag":"rev-link-0", "protocol":"vless",
-  "settings": { "address": "Your server IP addr", "port": "Server port number for listening clients", "id": "Your UUID", "encryption": "none", "flow": "xtls-rprx-vision", "reverse": { "tag": "r-inbound-0" } },
-  "streamSettings": { "network": "tcp", "security": "reality",
-    "realitySettings": { "serverName": "cloudflare.com", "publicKey": "Your public key", "shortId": "Your short ID", "fingerprint": "chrome", "spiderX": "/" } },
-  "mux": { "enabled": false } }, { "protocol":"freedom","tag":"local-web-1","settings":{"redirect":"127.0.0.1:LocalPort"} }, { "tag":"rev-link-1", "protocol":"vless",
-  "settings": { "address": "Your server IP addr", "port": "Server port number for listening clients", "id": "Your UUID", "encryption": "none", "flow": "xtls-rprx-vision", "reverse": { "tag": "r-inbound-1" } },
-  "streamSettings": { "network": "tcp", "security": "reality",
-    "realitySettings": { "serverName": "cloudflare.com", "publicKey": "Your public key", "shortId": "Your short ID", "fingerprint": "chrome", "spiderX": "/" } },
-  "mux": { "enabled": false } } ],
-  "routing": { "rules": [ { "type":"field", "inboundTag":["r-inbound-0"], "outboundTag":"local-web-0" }, { "type":"field", "inboundTag":["r-inbound-1"], "outboundTag":"local-web-1" }, { "type":"field", "inboundTag":["socks-in", "http-in"], "outboundTag":"proxy" } ] }
+  "inbounds": [
+    {
+      "tag": "socks-in",
+      "listen": "0.0.0.0",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "udp": true
+      }
+    },
+    {
+      "tag": "http-in",
+      "listen": "0.0.0.0",
+      "port": 10809,
+      "protocol": "http"
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "direct",
+      "tag": "default"
+    },
+    {
+      "tag": "proxy",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "Your server IP addr",
+            "port": "Your server inbound port",
+            "users": [
+              {
+                "id": "YourUUID",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "cloudflare.com",
+          "publicKey": "Your public key",
+          "shortId": "Your short ID",
+          "fingerprint": "chrome",
+          "spiderX": "/"
+        }
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "local-web-0",
+      "settings": {
+        "redirect": "127.0.0.1:LocalPort"
+      }
+    },
+    {
+      "tag": "rev-link-0",
+      "protocol": "vless",
+      "settings": {
+        "address": "Your server IP addr",
+        "port": "Server port number for listening clients",
+        "id": "Your UUID",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision",
+        "reverse": {
+          "tag": "r-inbound-0"
+        }
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "cloudflare.com",
+          "publicKey": "Your public key",
+          "shortId": "Your short ID",
+          "fingerprint": "chrome",
+          "spiderX": "/"
+        }
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "local-web-1",
+      "settings": {
+        "redirect": "127.0.0.1:LocalPort"
+      }
+    },
+    {
+      "tag": "rev-link-1",
+      "protocol": "vless",
+      "settings": {
+        "address": "Your server IP addr",
+        "port": "Server port number for listening clients",
+        "id": "Your UUID",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision",
+        "reverse": {
+          "tag": "r-inbound-1"
+        }
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "cloudflare.com",
+          "publicKey": "Your public key",
+          "shortId": "Your short ID",
+          "fingerprint": "chrome",
+          "spiderX": "/"
+        }
+      },
+      "mux": {
+        "enabled": false
+      }
+    }
+  ],
+  "routing": {
+    "rules": [
+      {
+        "type": "field",
+        "inboundTag": [
+          "r-inbound-0"
+        ],
+        "outboundTag": "local-web-0"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "r-inbound-1"
+        ],
+        "outboundTag": "local-web-1"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "socks-in",
+          "http-in"
+        ],
+        "outboundTag": "proxy"
+      }
+    ]
+  }
 }
